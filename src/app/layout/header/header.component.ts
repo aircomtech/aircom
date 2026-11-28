@@ -217,7 +217,7 @@ export class HeaderComponent implements OnInit {
   readonly dialogs = inject(DialogLauncherService);
 
   contact = CONTACT_INFO;
-  crmUrl = 'https://crm.aircomtech.com';
+  crmUrl = 'https://erp.aircomtech.com/authentication/login';
   private rawNavItems: NavItem[] = MAIN_NAV_ITEMS;
   readonly navItems = signal<NavItem[]>(MAIN_NAV_ITEMS);
   ctaText = 'Get a Quote';

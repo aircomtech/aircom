@@ -569,6 +569,16 @@ export class ContentService {
               ...row.data,
               navItems: row.data.navItems?.length ? row.data.navItems : MAIN_NAV_ITEMS
             };
+          } else if (normalizedKey === 'contactInfo' && row.data) {
+            const legacyCrm = /^https?:\/\/crm\.aircomtech\.com\/?$/i;
+            const cleanContact = { ...row.data };
+            if (!cleanContact.crmUrl || legacyCrm.test(cleanContact.crmUrl)) {
+              cleanContact.crmUrl = CONTACT_INFO.crmUrl;
+            }
+            if (!cleanContact.supportUrl || legacyCrm.test(cleanContact.supportUrl)) {
+              cleanContact.supportUrl = CONTACT_INFO.supportUrl;
+            }
+            merged.contactInfo = { ...CONTACT_INFO, ...cleanContact };
           } else {
             (merged as any)[normalizedKey] = row.data;
           }

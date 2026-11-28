@@ -1,16 +1,16 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CONTACT_INFO } from '../../core/data/site.data';
 import { BranchLocation } from '../../core/models/site.models';
 import { ContentService } from '../../core/services/content.service';
 import { SeoService } from '../../core/services/seo.service';
 import { BreadcrumbComponent } from '../../shared/components/breadcrumb/breadcrumb.component';
 import { ContactSectionComponent } from '../../shared/components/contact-section/contact-section.component';
+import { MultiLocationMapComponent } from '../../shared/components/multi-location-map/multi-location-map.component';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [BreadcrumbComponent, ContactSectionComponent],
+  imports: [BreadcrumbComponent, ContactSectionComponent, MultiLocationMapComponent],
   styleUrl: '../_inner-page.scss',
   template: `
     <section class="page-hero">
@@ -93,35 +93,45 @@ import { ContactSectionComponent } from '../../shared/components/contact-section
           }
         </div>
 
-        <!-- Interactive Google Map Frame for Selected Branch -->
+        <!-- Unified Multi-Location Interactive Map -->
         <div style="margin-top:36px;border-radius:20px;overflow:hidden;border:1px solid #CBD5E1;box-shadow:0 12px 36px rgba(13,27,62,0.08);background:#FFFFFF;">
           <div style="padding:14px 20px;background:#0D1B3E;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="font-size:1.2rem;">📍</span>
-              <strong>{{ selectedBranch?.name || 'Aircom Technologies Location' }}</strong>
-              <span style="color:rgba(255,255,255,0.7);font-size:0.85rem;">— {{ selectedBranch?.city }}, {{ selectedBranch?.state }}</span>
+              <strong>{{ selectedBranch ? selectedBranch.name : 'All ' + branches.length + ' Aircom Technologies Locations' }}</strong>
+              @if (selectedBranch) {
+                <span style="color:rgba(255,255,255,0.7);font-size:0.85rem;">— {{ selectedBranch.city }}, {{ selectedBranch.state }}</span>
+              }
             </div>
-            @if (directMapLink) {
-              <a
-                [href]="directMapLink"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="display:inline-flex;align-items:center;gap:6px;background:#F59E0B;color:#0D1B3E;padding:6px 14px;border-radius:8px;font-size:0.82rem;font-weight:700;text-decoration:none;"
-              >
-                Open in Google Maps ↗
-              </a>
-            }
+            <div style="display:flex;align-items:center;gap:10px;">
+              @if (selectedBranch && branches.length > 1) {
+                <button
+                  type="button"
+                  (click)="showAllBranches(contactMapRef)"
+                  style="background:rgba(255,255,255,0.14);color:#FFFFFF;border:1px solid rgba(255,255,255,0.25);padding:6px 14px;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;"
+                >
+                  Show All Locations
+                </button>
+              }
+              @if (directMapLink) {
+                <a
+                  [href]="directMapLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="display:inline-flex;align-items:center;gap:6px;background:#F59E0B;color:#0D1B3E;padding:6px 14px;border-radius:8px;font-size:0.82rem;font-weight:700;text-decoration:none;"
+                >
+                  Open in Google Maps ↗
+                </a>
+              }
+            </div>
           </div>
-          <iframe
-            [src]="safeMapUrl"
-            width="100%"
-            height="380"
-            style="border:0;display:block;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            [title]="'Aircom Technologies Map - ' + (selectedBranch?.name || 'Location')"
-          ></iframe>
+          <app-multi-location-map
+            #contactMapRef
+            [locations]="branches"
+            [focusedLocationId]="selectedBranch?.id || null"
+            [height]="400"
+            (locationSelected)="selectBranch($event)"
+          />
         </div>
       </div>
     </section>
@@ -133,12 +143,10 @@ import { ContactSectionComponent } from '../../shared/components/contact-section
 export class ContactComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly content = inject(ContentService);
-  private readonly sanitizer = inject(DomSanitizer);
 
   contact = { ...CONTACT_INFO };
   branches: BranchLocation[] = [];
   selectedBranch: BranchLocation | null = null;
-  safeMapUrl!: SafeResourceUrl;
   directMapLink = '';
 
   ngOnInit(): void {
@@ -146,17 +154,10 @@ export class ContactComponent implements OnInit {
       this.contact = { ...this.contact, ...this.content.currentSettings.contactInfo };
     }
     this.branches = this.content.currentLocations.filter((b) => b.enabled !== false);
-    if (this.branches.length > 0) {
-      this.selectBranch(this.branches[0]);
-    } else {
-      this.updateFallbackMap();
-    }
+    this.directMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Aircom Technologies, ${this.contact.address}`)}`;
 
     this.content.locations$.subscribe((locs) => {
       this.branches = locs.filter((b) => b.enabled !== false);
-      if (!this.selectedBranch && this.branches.length > 0) {
-        this.selectBranch(this.branches[0]);
-      }
     });
 
     this.content.settings$.subscribe((st) => {
@@ -175,16 +176,13 @@ export class ContactComponent implements OnInit {
 
   selectBranch(branch: BranchLocation): void {
     this.selectedBranch = branch;
-    const embed = branch.mapEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(branch.address)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
-    this.safeMapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(embed);
     this.directMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}`;
   }
 
-  private updateFallbackMap(): void {
-    const query = encodeURIComponent(`Aircom Technologies, ${this.contact.address}`);
-    const embedUrl = `https://maps.google.com/maps?q=${query}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
-    this.safeMapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
-    this.directMapLink = `https://www.google.com/maps/search/?api=1&query=${query}`;
+  showAllBranches(mapRef: MultiLocationMapComponent): void {
+    this.selectedBranch = null;
+    this.directMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Aircom Technologies, ${this.contact.address}`)}`;
+    mapRef.fitAllLocations();
   }
 }
 

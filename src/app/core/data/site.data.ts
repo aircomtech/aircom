@@ -25,8 +25,8 @@ export const CONTACT_INFO: ContactInfo = {
   infoEmail: 'info@aircomtech.com',
   address: 'Plot No.12, Simhadri Nagar Colony, Near PBDAV School, Hyderabad, Telangana, India',
   workingHours: 'Monday – Saturday: 9:30 AM – 6:30 PM IST',
-  crmUrl: 'https://crm.aircomtech.com',
-  supportUrl: 'https://crm.aircomtech.com',
+  crmUrl: 'https://erp.aircomtech.com/authentication/login',
+  supportUrl: 'https://erp.aircomtech.com/authentication/login',
   socials: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/aircom-technologies', icon: 'linkedin' },
     { name: 'YouTube', url: 'https://www.youtube.com/@aircomtechnologies', icon: 'youtube' },
@@ -1275,6 +1275,8 @@ export const BRANCH_LOCATIONS_DATA: BranchLocation[] = [
     email: 'sales@aircomtech.com',
     workingHours: 'Monday – Saturday: 9:30 AM – 6:30 PM IST',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Aircom%20Technologies%2C%20Plot%20No.12%2C%20Simhadri%20Nagar%20Colony%2C%20Near%20PBDAV%20School%2C%20Hyderabad%2C%20Telangana&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    lat: 17.4828,
+    lng: 78.5326,
     order: 1,
     enabled: true
   },
@@ -1290,6 +1292,8 @@ export const BRANCH_LOCATIONS_DATA: BranchLocation[] = [
     email: 'blr@aircomtech.com',
     workingHours: 'Monday – Friday: 9:00 AM – 6:00 PM IST',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Prestige%20Meridian%2C%20MG%20Road%2C%20Bangalore&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    lat: 12.9746,
+    lng: 77.6094,
     order: 2,
     enabled: true
   },
@@ -1305,6 +1309,8 @@ export const BRANCH_LOCATIONS_DATA: BranchLocation[] = [
     email: 'mumbai@aircomtech.com',
     workingHours: 'Monday – Friday: 9:30 AM – 6:30 PM IST',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Lodha%20Supremus%2C%20Kanjurmarg%20West%2C%20Mumbai&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    lat: 19.1246,
+    lng: 72.9277,
     order: 3,
     enabled: true
   }

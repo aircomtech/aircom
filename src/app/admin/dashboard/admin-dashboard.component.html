@@ -2078,6 +2078,17 @@
 
                   <div class="form-row">
                     <div class="form-group flex-1">
+                      <label>Latitude (Optional, for exact map pin)</label>
+                      <input type="number" step="any" [(ngModel)]="loc.lat" placeholder="e.g. 17.4828" />
+                    </div>
+                    <div class="form-group flex-1">
+                      <label>Longitude (Optional, for exact map pin)</label>
+                      <input type="number" step="any" [(ngModel)]="loc.lng" placeholder="e.g. 78.5326" />
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group flex-1">
                       <label>Display Order</label>
                       <input type="number" [(ngModel)]="loc.order" />
                     </div>

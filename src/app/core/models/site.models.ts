@@ -141,6 +141,8 @@ export interface BranchLocation {
   email: string;
   workingHours: string;
   mapEmbedUrl: string;
+  lat?: number;
+  lng?: number;
   order: number;
   enabled: boolean;
 }
