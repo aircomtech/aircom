@@ -20,7 +20,7 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
       <div class="top-bar">
         <div class="container top-bar-inner">
           <div class="top-left">
-            <a [href]="'mailto:' + contact.salesEmail" class="top-link">
+            <a [href]="'mailto:' + (contact.salesEmail || 'sales@aircomtech.com').trim() + '?subject=Sales%20Inquiry%20-%20Aircom%20Technologies'" class="top-link" title="Compose email to Sales">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -28,7 +28,7 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
               <span>{{ contact.salesEmail }}</span>
             </a>
             <span class="divider">|</span>
-            <a [href]="'mailto:' + contact.infoEmail" class="top-link">
+            <a [href]="'mailto:' + (contact.infoEmail || 'info@aircomtech.com').trim() + '?subject=General%20Inquiry%20-%20Aircom%20Technologies'" class="top-link" title="Compose email to Info">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>

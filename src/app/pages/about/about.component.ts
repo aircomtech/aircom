@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ABOUT_CONTENT, ABOUT_PILLARS, HERO_STATS, WHY_CHOOSE_ITEMS } from '../../core/data/site.data';
+import { ABOUT_CONTENT, ABOUT_PILLARS, CONTACT_INFO, HERO_STATS, WHY_CHOOSE_ITEMS } from '../../core/data/site.data';
 import { TeamMember } from '../../core/models/site.models';
 import { ContentService } from '../../core/services/content.service';
 import { DialogLauncherService } from '../../core/services/dialog-launcher.service';
@@ -170,26 +170,68 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
                   {{ member.bio }}
                 </p>
 
-                <div style="padding-top: 14px; border-top: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between;">
-                  @if (member.linkedin) {
-                    <a
-                      [href]="member.linkedin"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #0077B5; text-decoration: none;"
-                    >
-                      <span>LinkedIn Profile ↗</span>
-                    </a>
-                  }
-                  @if (member.email) {
-                    <a
-                      [href]="'mailto:' + member.email"
-                      style="font-size: 0.82rem; color: #64748B; text-decoration: none;"
-                      [title]="'Email ' + member.name"
-                    >
-                      ✉️
-                    </a>
-                  }
+                <div style="padding-top: 14px; border-top: 1px solid #F1F5F9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <a
+                    [href]="member.facebook || contactInfo.socials[2].url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    [title]="member.name + ' on Facebook'"
+                    style="width: 34px; height: 34px; border-radius: 50%; background: #EEF4FF; color: #1877F2; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.2s;"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                    </svg>
+                  </a>
+                  <a
+                    [href]="member.youtube || contactInfo.socials[1].url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    [title]="member.name + ' on YouTube'"
+                    style="width: 34px; height: 34px; border-radius: 50%; background: #FEF2F2; color: #FF0000; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.2s;"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.01 3.01 0 0 0 2.12-2.13A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.4 3.6-6.4 3.6z"/>
+                    </svg>
+                  </a>
+                  <a
+                    [href]="member.instagram || contactInfo.socials[4].url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    [title]="member.name + ' on Instagram'"
+                    style="width: 34px; height: 34px; border-radius: 50%; background: #FDF2F8; color: #E4405F; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.2s;"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                  </a>
+                  <a
+                    [href]="member.linkedin || contactInfo.socials[0].url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    [title]="member.name + ' on LinkedIn'"
+                    style="width: 34px; height: 34px; border-radius: 50%; background: #EBF5FF; color: #0A66C2; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.2s;"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                  </a>
+                  <a
+                    [href]="'mailto:' + (member.email || contactInfo.infoEmail).trim() + '?subject=Inquiry%20for%20' + encodeURIComponent(member.name)"
+                    aria-label="Email"
+                    [title]="'Email ' + (member.email || contactInfo.infoEmail)"
+                    style="width: 34px; height: 34px; border-radius: 50%; background: #FFF7ED; color: #D97706; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.2s;"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                  </a>
                 </div>
               </div>
             </div>
@@ -206,6 +248,8 @@ export class AboutComponent implements OnInit {
   private readonly content = inject(ContentService);
   readonly dialogs = inject(DialogLauncherService);
   about: any = { ...ABOUT_CONTENT };
+  contactInfo = CONTACT_INFO;
+  encodeURIComponent = encodeURIComponent;
   pillars = ABOUT_PILLARS.map((p) => ({ ...p }));
   stats = HERO_STATS;
   whyItems = WHY_CHOOSE_ITEMS.map((w) => ({ ...w }));

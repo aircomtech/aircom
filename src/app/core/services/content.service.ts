@@ -579,6 +579,14 @@ export class ContentService {
               cleanContact.supportUrl = CONTACT_INFO.supportUrl;
             }
             merged.contactInfo = { ...CONTACT_INFO, ...cleanContact };
+          } else if (normalizedKey === 'hero' && row.data) {
+            const heroData = { ...row.data };
+            if (Array.isArray(heroData.stats)) {
+              heroData.stats = heroData.stats.map((s: any) =>
+                s?.value === 'Customer-Focused' ? { ...s, value: 'Focused' } : s
+              );
+            }
+            merged.hero = { ...(merged.hero || {}), ...heroData };
           } else {
             (merged as any)[normalizedKey] = row.data;
           }

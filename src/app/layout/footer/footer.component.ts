@@ -66,11 +66,11 @@ import { MultiLocationMapComponent } from '../../shared/components/multi-locatio
               </li>
               <li>
                 <span class="c-icon">✉️</span>
-                <a [href]="'mailto:' + contact.salesEmail">{{ contact.salesEmail }}</a>
+                <a [href]="'mailto:' + (contact.salesEmail || 'sales@aircomtech.com').trim() + '?subject=Sales%20Inquiry%20-%20Aircom%20Technologies'">{{ contact.salesEmail }}</a>
               </li>
               <li>
                 <span class="c-icon">✉️</span>
-                <a [href]="'mailto:' + contact.infoEmail">{{ contact.infoEmail }}</a>
+                <a [href]="'mailto:' + (contact.infoEmail || 'info@aircomtech.com').trim() + '?subject=General%20Inquiry%20-%20Aircom%20Technologies'">{{ contact.infoEmail }}</a>
               </li>
               <li>
                 <span class="c-icon">📍</span>

@@ -167,6 +167,9 @@ export interface TeamMember {
   bio: string;
   photo: string;
   linkedin?: string;
+  facebook?: string;
+  youtube?: string;
+  instagram?: string;
   email?: string;
   order: number;
   enabled: boolean;

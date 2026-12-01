@@ -46,7 +46,7 @@ export const HERO_STATS = [
     icon: 'trophy'
   },
   {
-    value: 'Customer-Focused',
+    value: 'Focused',
     label: 'Customer-Focused Solutions',
     sublabel: 'Tailored to Business Workflows',
     icon: 'users'
